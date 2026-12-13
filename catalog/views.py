@@ -13,22 +13,27 @@ from django.http import HttpResponseForbidden
 def home(request):
     recently_added = (
         Release.objects
+        .select_related('rating')
         .prefetch_related('artists')
         .order_by('-id')[:4]
     )
 
     rated_releases = (
         Release.objects
-        .filter(rating__isnull=False)
+        .filter(
+            release_type=Release.ReleaseType.ALBUM,
+            rating__isnull=False,
+        )
         .select_related('rating')
         .prefetch_related('artists')
     )
-
     least_rated = sorted(
-        rated_releases,
+        (
+            release for release in rated_releases
+            if release.rating.total_score <= 30
+        ),
         key=lambda release: release.rating.total_score
     )[:4]
-
     context = {
         'recently_added': recently_added,
         'least_rated': least_rated,
@@ -354,3 +359,33 @@ def rate_release(request, slug):
     )
 
 
+def worst_releases(request):
+    releases = [
+        release
+        for release in (
+            Release.objects
+            .filter(rating__isnull=False)
+            .select_related('rating')
+            .prefetch_related('artists', 'genres')
+        )
+        if release.rating.total_score <= 30
+    ]
+    genres = (
+        Genre.objects
+        .filter(releases__isnull=False)
+        .distinct()
+        .order_by('name')
+    )
+
+    years = (
+        Release.objects
+        .exclude(release_date__isnull=True)
+        .dates('release_date', 'year', order='DESC')
+    )
+
+    return render(request, 'catalog/releases.html', {
+        'releases': releases,
+        'genres': genres,
+        'years': years,
+        'is_worst_page': True,
+    })

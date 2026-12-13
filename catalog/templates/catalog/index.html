@@ -20,7 +20,7 @@
         <h2 class="section-header__title">Недавно добавленные</h2>
 
         <a href="{% url 'releases' %}" class="section-header__link">
-            Смотреть все
+            Все релизы
             <i data-lucide="arrow-right"></i>
         </a>
     </div>
@@ -44,6 +44,11 @@
                             Неизвестный исполнитель
                         {% endfor %}
                     </p>
+                    {% if release.rating %}
+                        <span class="release-card__rating">
+                            ★ {{ release.rating.total_score }}
+                        </span>
+                    {% endif %}
                 </div>
             </a>
         {% empty %}
@@ -54,10 +59,10 @@
 
 <section class="home-section">
     <div class="section-header">
-        <h2 class="section-header__title">Самые худшие</h2>
+        <h2 class="section-header__title">Самые худшие альбомы</h2>
 
-        <a href="{% url 'releases' %}" class="section-header__link">
-            Смотреть все
+        <a href="{% url 'worst_releases' %}" class="section-header__link">
+            Список всех худших релизов
             <i data-lucide="arrow-right"></i>
         </a>
     </div>

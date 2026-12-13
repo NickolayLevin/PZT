@@ -9,9 +9,15 @@
 <section class="releases-page">
   <div class="releases-page__header">
     <div>
-      <h1 class="releases-page__title">Все релизы</h1>
+      <h1 class="releases-page__title">
+  {% if is_worst_page %}Самые худшие релизы{% else %}Все релизы{% endif %}
+      </h1>
       <p class="releases-page__description">
-        Здесь собраны все оцененные PZT релизы.
+        {% if is_worst_page %}
+          Релизы с итоговой оценкой ниже 30 баллов.
+        {% else %}
+          Здесь собраны все оцененные PZT релизы.
+        {% endif %}
       </p>
     </div>
   </div>

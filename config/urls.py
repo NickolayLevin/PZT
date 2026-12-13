@@ -28,7 +28,7 @@ urlpatterns = [
     path('artists/', views.artist_list, name='artist_list'),
     path('artist/<slug:slug>/', views.artist_detail, name='artist_detail'),
     path('musicbrainz/', views.musicbrainz_search, name='musicbrainz_search'),
-    
+    path('releases/worst/', views.worst_releases, name='worst_releases'),
 ]
 
 if settings.DEBUG:
